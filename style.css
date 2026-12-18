@@ -1,0 +1,412 @@
+/* ---------- Base ---------- */
+:root {
+    --bg: #ffffff;
+    --text: #0e1418;
+    --muted: #4a5a64;
+    --accent: #0b7ea8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* ---------- Introduction ---------- */
+.intro {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    padding: 60px 8%;
+}
+
+.intro-text {
+    flex: 1;
+    max-width: 520px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+}
+
+.intro-text h1 {
+    font-size: 2.6rem;
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+
+.intro-text h1 span {
+    color: #000000;
+    font-weight: 700;
+}
+
+
+.intro-text p {
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+.intro-photo {
+    flex: 1;
+    max-width: 480px;
+}
+
+.intro-photo img {
+    width: 100%;
+    display: block;
+    border-radius: 16px;
+    border: 2px solid var(--accent);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Fade-in on scroll ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+    .intro {
+        flex-direction: column-reverse;
+        gap: 30px;
+        padding: 40px 6%;
+    }
+
+    .intro-text h1 {
+        font-size: 2rem;
+    }
+}
+
+/* ---------- Gallery ---------- */
+.gallery {
+    padding: 80px 8%;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    text-align: center;
+}
+
+.section-sub {
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.photo {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: zoom-in;
+}
+.photo img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    filter: brightness(0.88);
+    transition: transform 0.35s ease, filter 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Hover: lights up and lifts, as if inviting a click */
+.photo:hover img,
+.photo:focus-visible img {
+    transform: translateY(-8px) scale(1.03) rotate(-0.6deg);
+    filter: brightness(1.08) saturate(1.15);
+    box-shadow: 0 16px 40px rgba(11, 126, 168, 0.45);
+}
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lb-stage {
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.lb-stage img {
+    display: block;
+    max-width: 88vw;
+    max-height: 88vh;
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+}
+
+.lb-stage img.zoomed {
+    transform: scale(2);
+    cursor: zoom-out;
+}
+
+.lightbox button {
+    position: absolute;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-size: 2rem;
+    padding: 16px;
+    opacity: 0.7;
+}
+
+.lightbox button:hover {
+    opacity: 1;
+}
+
+.lb-close { top: 10px; right: 20px; font-size: 2.6rem; }
+.lb-prev  { left: 10px; }
+.lb-next  { right: 10px; }
+
+/* Graphic design grid: poster-shaped frames */
+.design-grid .photo img {
+    aspect-ratio: 3 / 4;
+}
+
+/* ---------- Black & white minimalist theme ---------- */
+:root {
+    --bg: #ffffff;
+    --text: #000000;
+    --muted: #333333;   /* dark grey, easy to read on white */
+    --accent: #000000;
+    --line: #000000;
+}
+
+body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* Introduction */
+.eyebrow {
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.intro-text h1 {
+    font-weight: 400;
+    font-size: 2.8rem;
+    letter-spacing: -0.5px;
+}
+
+.intro-text h1 span {
+    color: #000;
+    font-weight: 800;
+}
+
+.intro-text p {
+    color: var(--muted);
+}
+
+.intro-photo img {
+    border: 1px solid #000;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Sections */
+.gallery {
+    padding: 110px 8%;
+    border-top: 1px solid var(--line);
+}
+
+.section-title {
+    font-weight: 700;
+    font-size: 1.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 60px;
+}
+
+/* Photos and designs */
+.gallery-grid {
+    gap: 32px;
+}
+
+.photo img {
+    border-radius: 0;
+    filter: none;
+    border: 1px solid #000;
+}
+
+.photo:hover img,
+.photo:focus-visible img {
+    transform: translate(-6px, -6px);
+    filter: none;
+    box-shadow: 6px 6px 0 #000;
+
+}
+
+/* Photo credit */
+.intro-photo {
+    margin: 0;
+}
+
+.photo-credit {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-align: right;
+}
+
+.photo-credit a {
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid var(--text);
+}
+
+.photo-credit a:hover {
+    border-bottom-width: 2px;
+}
+
+/* ---------- Contact ---------- */
+.contact-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 32px;
+    max-width: 800px;
+    margin: 0 auto 70px;
+}
+
+.contact-card {
+    flex: 1 1 280px;
+    border: 1px solid #000;
+    padding: 32px;
+    text-align: center;
+}
+
+.contact-card img {
+    width: 100%;
+    max-width: 220px;
+    display: block;
+    margin: 0 auto 12px;
+}
+
+.qr-note {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    text-align: left;
+}
+
+.contact-info span {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.contact-info a {
+    color: var(--text);
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid #000;
+    word-break: break-all;
+}
+
+.contact-info a:hover {
+    border-bottom-width: 3px;
+}
+
+/* Referral to the professor */
+.referral {
+    max-width: 620px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.referral h3 {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+.referral p {
+    color: var(--muted);
+    margin-bottom: 28px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 32px;
+    border: 1px solid #000;
+    background: #000;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 4px 4px 0 #000;
+    background: #fff;
+    color: #000;
+}
